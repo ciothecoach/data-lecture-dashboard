@@ -1,0 +1,72 @@
+Lecture Livecode Example
+🎯 Görev Tanımı
+Geliştirilen dash-project içindeki dashboard örneklerinin final çıktısını incelemek ve emissions.csv veri setini kullanarak ilgili dashboard sayfalarını çalıştırmak.
+
+🔍 İzlenecek Adımlar
+dash-project klasörünü açarak oluşturulan final dashboard yapısını incele.
+Çalıştırmak istediğin dashboard page’inin bulunduğu klasöre terminal üzerinden geç.
+Aşağıdaki komutu çalıştırarak gerekli veri setini indir:
+curl -s https://raw.githubusercontent.com/owid/co2-data/refs/heads/master/owid-co2-data.csv > emissions.csv
+Başka bir dashboard page’i çalıştırmak istiyorsan, emissions.csv dosyasını ilgili klasöre kopyala veya taşı.
+Dashboard’ı çalıştırarak veri akışının ve görselleştirmelerin doğru şekilde yüklendiğini kontrol et.
+✅ Tamamlama Kriteri
+emissions.csv dosyası doğru klasöre indirilmiş olmalı.
+En az bir dashboard page’i hatasız şekilde çalıştırılabilmeli.
+Grafiklerin ve metriklerin veri setinden beslendiği doğrulanmalı.
+Farklı page’ler için dosya taşıma/kopyalama mantığı anlaşılmış olmalı.
+🔗 GitHub Linki: https://github.com/Workintech/Data-lecture-dashboarding Canlı dersin final dashboard çıktıları ve klasör yapısı bu repoda yer almaktadır.
+
+1.Projeyi Bilgisayarına İndir:
+
+Adım 1.Öncelikle GitHub'daki çalışma dosyalarını kendi bilgisayarına alman gerekiyor.Bilgisayarında bir Terminal (veya Komut İstemcisi) aç ve şu kodu kopyalayıp yapıştırarak Enter'a bas:Bashgit clone https://github.com/Workintech/Data-lecture-dashboarding.git
+(Alternatif: Eğer Git kullanmayı bilmiyorsan, GitHub linkine tarayıcıdan gidip yeşil "Code" butonuna tıklayarak "Download ZIP" seçeneğiyle dosyaları indirebilir ve bilgisayarında bir klasöre çıkartabilirsin.)
+
+2.Kod Editöründe Terminali Aç ve Hedef Klasöre Git:
+
+Adım 2.İndirdiğin klasörü VS Code (veya kullandığın diğer bir kod editörü) ile aç. Editörün içinden yeni bir Terminal penceresi başlat.Görselde de gördüğümüz gibi dash-project klasörünün içinde üç farklı bölüm var. Biz singlepage klasörüne gideceğiz. Terminale şunu yazıp çalıştır:Bashcd dash-project/singlepage
+(Şu an komut satırında yolun "singlepage" ile bittiğinden emin ol.)
+
+
+3.Gerekli Veri Setini (emissions.csv) İndir:
+
+Adım 3.Grafiklerin çizilebilmesi için veriye ihtiyacımız var. Görev tanımında verilen aşağıdaki uzun komutu terminale yapıştır ve Enter'a bas. Bu kod, internetteki veriyi çekecek ve senin bulunduğun klasöre emissions.csv adıyla kaydedecek:Bashcurl -s https://raw.githubusercontent.com/owid/co2-data/refs/heads/master/owid-co2-data.csv > emissions.csv
+İşlem bittiğinde sol taraftaki dosya gezgininde (görseldeki menüde) singlepage klasörünün içine emissions.csv adında yeni bir dosyanın eklendiğini gözünle teyit et.
+
+4.Gerekli Kütüphaneleri Yükle:
+
+Adım 4 (Önemli Önlem).Görev dosyasında yazmıyor olabilir ancak Python'un bu dosyaları çalıştırabilmesi için dash ve pandas kütüphanelerine ihtiyacı var. Hata almamak için terminalde şu komutu çalıştır:Bashpip install dash pandas python
+
+5.İlk Dashboard'u Çalıştır!:
+
+Adım 5.Her şey hazır! Klasördeki en basit uygulama olan minimal.py dosyasını çalıştıracağız. Terminale şunu yaz:Bashpython minimal.py
+(Eğer Mac kullanıyorsan veya sistemin gerektiriyorsa python3 minimal.py yazman gerekebilir.)Bu son komutu çalıştırdıktan sonra terminalde Dash is running on [http://127.0.0.1:8050/](http://127.0.0.1:8050/) gibi mavi renkli bir link göreceksin. O linke tıklayarak (veya kopyalayıp internet tarayıcına yapıştırarak) ilk Dashboard'unun ekrana başarıyla yüklendiğini görebilirsin!
+
+Şimdi işin eğlenceli kısmına geliyoruz. Görev yönergelerinde de belirtildiği gibi, singlepage klasöründe basitten karmaşığa doğru giden başka dosyalarımız da var. Sonrasında ise sayfaların birleştiği multipage yapısına geçeceğiz.Şu anda terminalinde minimal.py arka planda çalışmaya devam ediyor. Yeni bir dosya çalıştırmadan önce onu durdurmamız gerekiyor.
+
+1.Çalışan Sunucuyu Durdur:
+
+Adım 1.VS Code terminal ekranının içine bir kez tıkla ve klavyenden Ctrl + C tuşlarına aynı anda bas.Bu işlem, arka planda çalışan yayını durduracak ve terminali sana geri verecektir (komut yazabileceğin yeni bir satır açılacak).
+
+2.Diğer Tek Sayfalık Örnekleri İncele:
+
+Adım 2.Şu an hâlâ singlepage klasöründeyiz. emissions.csv dosyamız zaten burada olduğu için veri indirmemize veya taşımamıza gerek yok.İçinde bir açılır menü (dropdown) bulunan biraz daha gelişmiş uygulamayı görmek için terminale şunu yaz:Bashpython app.py
+Yine [http://127.0.0.1:8050/](http://127.0.0.1:8050/) linkine tıklayarak sayfayı inceleyebilirsin. İşin bitince terminale dönüp yine Ctrl + C ile uygulamayı durdur.python app
+
+**** app.py dosyası biraz daha şık görünmek için dash_bootstrap_components adında ekstra bir tasarım kütüphanesi kullanıyor, ancak bu paket bilgisayarında henüz yüklü değil.Hemen bu eksik parçayı tamamlayıp projemizi çalıştıralım:1.Eksik Kütüphaneyi Yükle:Adım 1.Terminale şu komutu yazıp Enter'a bas:Bashpip install dash-bootstrap-components
+(Yüklemenin tamamlanmasını bekle, "Successfully installed..." gibi bir yazı göreceksin.)2.Uygulamayı Tekrar Çalıştır:Adım 2.Yükleme bittikten sonra aynı kodu tekrar çalıştır
+
+3.Multipage (Çoklu Sayfa) Klasörüne Geç:
+
+Adım 3.Şimdi asıl hedefe, multipage klasörüne geçelim. Terminalde bir üst klasöre çıkıp multipage klasörüne girmek için şu komutu çalıştır:Bashcd ../multipage
+
+4.Veri Setini (emissions.csv) Yeni Klasöre Kopyala:
+
+Adım 4.Görev yönergesindeki en önemli kural şuydu: Başka bir page’i çalıştırmak isterseniz, emissions.csv file’ını ilgili folder’a kopyalayın.Bunu VS Code üzerinden fareyle çok kolay yapabiliriz:Sol taraftaki dosya gezgininde singlepage klasörünün içindeki emissions.csv dosyasına sağ tıkla ve Copy (Kopyala) seçeneğine bas.Hemen üstündeki multipage klasörünün üzerine sağ tıkla ve Paste (Yapıştır) de.(Verinin multipage klasörünün içine geldiğini gözünle teyit et.)
+
+5.Final Dashboard'u Çalıştır!:
+
+Adım 5.Verimiz de yeni evine geldiğine göre tam teşekküllü projemizi ayağa kaldırabiliriz. Görseldeki dosya yapısına göre multipage klasörünün ana dosyası main.py. Terminale şunu yaz:Bashpython main.py
+
+Çoklu Sayfa (Multipage) yapısına geçme
+
+
